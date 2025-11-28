@@ -1,0 +1,61 @@
+name: ClickUp to Blog Automation
+
+on:
+  schedule:
+    # 매일 오전 9시에 ClickUp 체크
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+    # 수동 실행도 가능
+    inputs:
+      force_run:
+        description: 'Force run even if no ready tasks'
+        required: false
+        default: 'false'
+
+jobs:
+  sync-clickup-posts:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          
+      - name: Install dependencies
+        run: |
+          npm install axios
+          
+      - name: Process ClickUp Tasks
+        env:
+          CLICKUP_API_TOKEN: ${{ secrets.CLICKUP_API_TOKEN }}
+          CLICKUP_LIST_ID: ${{ secrets.CLICKUP_LIST_ID }}
+        run: |
+          node scripts/clickup-to-md.js
+          
+      - name: Check for changes
+        id: verify-changed-files
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "changed=false" >> $GITHUB_OUTPUT
+          fi
+          
+      - name: Commit and push changes
+        if: steps.verify-changed-files.outputs.changed == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add .
+          git commit -m "🤖 Auto-sync from ClickUp: $(date '+%Y-%m-%d %H:%M')"
+          git push
+          
+      - name: Build and deploy
+        if: steps.verify-changed-files.outputs.changed == 'true'
+        run: |
+          npm run build
+          # 여기에 배포 스크립트 추가

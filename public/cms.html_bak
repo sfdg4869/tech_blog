@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXEM 기술블로그 CMS</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1890ff;
+        }
+        textarea {
+            min-height: 300px;
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+        button {
+            background: #1890ff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #40a9ff;
+        }
+        .week-info {
+            background: #f0f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #1890ff;
+        }
+        .success {
+            background: #f6ffed;
+            color: #52c41a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #52c41a;
+        }
+        .error {
+            background: #fff2f0;
+            color: #ff4d4f;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #ff4d4f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 EXEM 기술블로그 포스트 작성</h1>
+        
+        <div class="week-info">
+            <strong>📅 현재 주차:</strong> <span id="current-week">로딩 중...</span>
+        </div>
+
+        <form id="post-form">
+            <div class="form-group">
+                <label for="title">제목 *</label>
+                <input type="text" id="title" name="title" required 
+                       placeholder="예: 🚀 기술 블로그 구축 여행기 1화">
+            </div>
+
+            <div class="form-group">
+                <label for="author">작성자 *</label>
+                <select id="author" name="author" required>
+                    <option value="">작성자를 선택하세요</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="category">카테고리 *</label>
+                <select id="category" name="category" required>
+                    <option value="">카테고리를 선택하세요</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tags">태그</label>
+                <input type="text" id="tags" name="tags" 
+                       placeholder="예: React, TypeScript, 블로그 (쉼표로 구분)">
+            </div>
+
+            <div class="form-group">
+                <label for="excerpt">요약 *</label>
+                <textarea id="excerpt" name="excerpt" rows="3" required
+                          placeholder="포스트의 간단한 요약을 작성하세요..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="content">내용 *</label>
+                <div style="margin-bottom: 10px;">
+                    <input type="file" id="image-upload" accept="image/*" multiple style="margin-right: 10px;">
+                    <button type="button" id="upload-btn" style="padding: 8px 16px; font-size: 14px;">📸 이미지 업로드</button>
+                    <button type="button" id="clear-images-btn" style="padding: 8px 16px; font-size: 14px; background: #ff7875; margin-left: 5px;">🗑️ 선택 초기화</button>
+                    <small style="display: block; margin-top: 5px; color: #666;">
+                        💡 <strong>이미지 삽입:</strong> 원하는 위치에 커서를 두고 "이미지 업로드" 버튼을 눌러주세요<br>
+                        📊 <strong>다중 선택:</strong> Ctrl+클릭으로 여러 이미지를 한 번에 업로드 가능<br>
+                        📊 <strong>표 만들기:</strong> | 제목1 | 제목2 | 형식으로 작성<br>
+                        ✏️ <strong>이미지 설명 수정:</strong> ![여기에 설명 입력](이미지주소) 형태로 수정 가능
+                    </small>
+                </div>
+                <textarea id="content" name="content" required
+                          placeholder="마크다운 형식으로 내용을 작성하세요...
+
+# 제목
+
+## 소제목
+
+### 표 만들기
+| 항목 | 설명 | 비고 |
+|------|------|------|
+| React | 프론트엔드 | 인기 |
+| Vue | 프론트엔드 | 쉬움 |
+
+### 이미지 삽입
+![이미지 설명](/images/example.png)
+
+### 코드 블록
+```javascript
+const example = 'code block';
+```
+
+**굵은 글씨** *이탤릭*
+
+- 리스트 항목 1
+- 리스트 항목 2"></textarea>
+            </div>
+
+            <button type="submit">🚀 포스트 생성</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // 초기 데이터 로드
+        async function loadInitialData() {
+            try {
+                // 현재 주차 정보
+                const weekResponse = await fetch('/api/current-week');
+                const weekData = await weekResponse.json();
+                document.getElementById('current-week').textContent = 
+                    `${weekData.year}년 ${weekData.week}주차`;
+
+                // 작성자 목록
+                const authorsResponse = await fetch('/api/authors');
+                const authors = await authorsResponse.json();
+                const authorSelect = document.getElementById('author');
+                authors.forEach(author => {
+                    const option = document.createElement('option');
+                    option.value = author;
+                    option.textContent = author;
+                    authorSelect.appendChild(option);
+                });
+
+                // 카테고리 목록
+                const categoriesResponse = await fetch('/api/categories');
+                const categories = await categoriesResponse.json();
+                const categorySelect = document.getElementById('category');
+                categories.forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category;
+                    option.textContent = category;
+                    categorySelect.appendChild(option);
+                });
+
+            } catch (error) {
+                console.error('초기 데이터 로드 실패:', error);
+            }
+        }
+
+        // 이미지 업로드 기능 (다중 파일 지원)
+        document.getElementById('upload-btn').addEventListener('click', async () => {
+            const fileInput = document.getElementById('image-upload');
+            const files = Array.from(fileInput.files);
+            
+            console.log('선택된 파일 수:', files.length);
+            console.log('선택된 파일들:', files.map(f => f.name));
+            
+            if (files.length === 0) {
+                alert('이미지를 선택해주세요.');
+                return;
+            }
+            
+            const contentTextarea = document.getElementById('content');
+            const cursorPos = contentTextarea.selectionStart;
+            
+            try {
+                document.getElementById('upload-btn').textContent = `📤 업로드 중... (${files.length}개)`;
+                
+                let insertedMarkdown = '';
+                let uploadCount = 0;
+                let errorCount = 0;
+                
+                // 각 파일을 순차적으로 업로드
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    console.log(`${i+1}번째 파일 업로드 중:`, file.name);
+                    
+                    const formData = new FormData();
+                    formData.append('image', file);
+                    
+                    try {
+                        const response = await fetch('/api/upload-image', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        console.log('응답 상태:', response.status);
+                        console.log('응답 헤더:', response.headers.get('content-type'));
+                        
+                        if (!response.ok) {
+                            // HTML 에러 페이지인지 확인
+                            const responseText = await response.text();
+                            console.error('서버 응답 내용:', responseText);
+                            throw new Error(`HTTP ${response.status}: API 엔드포인트를 찾을 수 없습니다`);
+                        }
+                        
+                        const responseText = await response.text();
+                        console.log('서버 응답 원문:', responseText);
+                        
+                        let result;
+                        try {
+                            result = JSON.parse(responseText);
+                        } catch (jsonError) {
+                            console.error('JSON 파싱 에러:', jsonError);
+                            console.error('응답 내용이 JSON이 아님:', responseText.substring(0, 200));
+                            throw new Error('서버가 올바른 JSON을 반환하지 않았습니다');
+                        }
+                        
+                        console.log('업로드 결과:', result);
+                        
+                        if (result.success) {
+                            uploadCount++;
+                            // 파일명에서 확장자 제거한 기본 설명 생성
+                            const fileName = file.name.replace(/\.[^/.]+$/, "");
+                            const imageMarkdown = `![${fileName}](${result.imagePath})\n`;
+                            insertedMarkdown += imageMarkdown;
+                            console.log('추가된 마크다운:', imageMarkdown);
+                        } else {
+                            errorCount++;
+                            console.error(`${file.name} 업로드 실패:`, result.message);
+                        }
+                    } catch (fetchError) {
+                        errorCount++;
+                        console.error(`${file.name} 네트워크 오류:`, fetchError);
+                    }
+                }
+                
+                console.log('최종 결과 - 성공:', uploadCount, '실패:', errorCount);
+                console.log('삽입할 마크다운:', insertedMarkdown);
+                
+                if (uploadCount > 0) {
+                    // 커서 위치에 모든 이미지 마크다운 삽입
+                    const textBefore = contentTextarea.value.substring(0, cursorPos);
+                    const textAfter = contentTextarea.value.substring(cursorPos);
+                    
+                    const finalMarkdown = `\n${insertedMarkdown}\n`;
+                    contentTextarea.value = textBefore + finalMarkdown + textAfter;
+                    
+                    // 커서를 삽입된 이미지들 뒤로 이동
+                    const newCursorPos = cursorPos + finalMarkdown.length;
+                    contentTextarea.setSelectionRange(newCursorPos, newCursorPos);
+                    contentTextarea.focus();
+                    
+                    const message = errorCount > 0 
+                        ? `✅ ${uploadCount}개 성공, ❌ ${errorCount}개 실패`
+                        : `✅ ${uploadCount}개 이미지가 성공적으로 업로드되었습니다!`;
+                    alert(message);
+                } else {
+                    alert(`❌ 모든 이미지 업로드에 실패했습니다. (${errorCount}개 실패)\n콘솔을 확인해주세요.`);
+                }
+                
+                // 파일 입력 초기화
+                fileInput.value = '';
+                
+            } catch (error) {
+                console.error('전체 업로드 프로세스 오류:', error);
+                alert(`❌ 업로드 오류: ${error.message}\n콘솔을 확인해주세요.`);
+            } finally {
+                document.getElementById('upload-btn').textContent = '📸 이미지 업로드';
+            }
+        });
+
+        // 이미지 선택 초기화 버튼
+        document.getElementById('clear-images-btn').addEventListener('click', () => {
+            document.getElementById('image-upload').value = '';
+            alert('✅ 이미지 선택이 초기화되었습니다.');
+        });
+
+        // 폼 제출 처리
+        document.getElementById('post-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const postData = Object.fromEntries(formData);
+            
+            try {
+                const response = await fetch('/api/create-post', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(postData)
+                });
+                
+                const result = await response.json();
+                const resultDiv = document.getElementById('result');
+                
+                if (result.success) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            ✅ ${result.message}<br>
+                            📁 파일 경로: ${result.filePath}
+                        </div>
+                    `;
+                    document.getElementById('post-form').reset();
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="error">
+                            ❌ 오류: ${result.message}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <div class="error">
+                        ❌ 서버 오류: ${error.message}
+                    </div>
+                `;
+            }
+        });
+
+        // 페이지 로드시 초기 데이터 로드
+        loadInitialData();
+    </script>
+</body>
+</html>

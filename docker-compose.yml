@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: github-page-test-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: sh -lc "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - cms
+    restart: unless-stopped
+
+  cms:
+    image: node:18-alpine
+    container_name: github-page-test-cms
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: sh -lc "npm install && node scripts/cms-server.js"
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
