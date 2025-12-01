@@ -87,14 +87,12 @@ const PostList: React.FC = () => {
     let filteredPosts = [...allPosts]; // 복사본 생성
     console.log('Starting with', filteredPosts.length, 'posts');
 
-    // 검색 필터링 (태그 필터가 없을 때만 적용)
+    // 검색 필터링 (태그 필터가 없을 때만 적용) - 제목으로만 검색
     if (searchTerm && !selectedTag) {
       console.log('Applying search filter for:', searchTerm);
       const beforeCount = filteredPosts.length;
       filteredPosts = filteredPosts.filter(post =>
-        post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        post.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()))
+        post.title.toLowerCase().includes(searchTerm.toLowerCase())
       );
       console.log(`Search filter: ${beforeCount} → ${filteredPosts.length} posts`);
     } else if (searchTerm && selectedTag) {
@@ -282,19 +280,24 @@ const PostList: React.FC = () => {
             <span className="!font-semibold">EXEM</span>
             <span className="ml-2 !font-light text-gray-800">
               Tech{' '}
-              <span className="inline-block origin-center animate-b-to-q text-red-500 font-semibold mr-3">
-                b
-              </span>
-              <span className="tracking-[0.15em] font-semibold">
-                <span className="text-blue-500">l</span>
-                <span className="text-yellow-400">o</span>
-                <span className="text-gray-500">g</span>
+              <span className="text-[1.1em] sm:text-[1.15em]">
+                <span className="inline-block origin-center animate-b-to-q text-red-500 font-semibold mr-4">
+                  b
+                </span>
+                <span className="tracking-[0.12em] font-semibold">
+                  <span className="text-blue-500 mx-[0.01em]">l</span>
+                  <span className="text-yellow-400 mx-[0.01em]">o</span>
+                  <span className="text-gray-500 mx-[0.01em]">g</span>
+                </span>
               </span>
             </span>
           </Title>
           <Paragraph className="text-base text-gray-600 !mb-0 max-w-4xl mx-auto">
-            Log가 쌓이듯 제품기술연구그룹의 QA 최신 기술 트렌드, 자동화 툴, 사례 연구, 업계 동향 등을 조사하고 공유하여 쌓아놓습니다. 
-            그래서 qa-log 와 blog를 합쳐 qlog로 탄생하였습니다.
+            <span className="whitespace-nowrap">
+              제품기술연구그룹에서는 QA기술 트렌드, 자동화 도구, 사례 연구, 업계 동향 등을 로그를 남기듯 꾸준히 기록하고 공유해 왔습니다.
+            </span>
+            <br />
+            이러한 지식 축적 문화를 기반으로 qa-log와 blog를 결합한 새로운 지식 저장소 qlog가 탄생했습니다.
           </Paragraph>
         </div>
 

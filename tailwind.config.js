@@ -66,12 +66,12 @@ module.exports = {
           '90%': { transform: 'translate3d(0,-2px,0)' },
         },
         bToQ: {
-          '0%, 35%': { transform: 'translateY(4px)', opacity: '1' },
-          '45%, 55%': {
+          '0%, 30%': { transform: 'translateY(4px)', opacity: '1' },
+          '39%, 61%': {
             transform: 'translate(8px, 20px) rotate(180deg)',
             opacity: '0.95',
           },
-          '65%, 100%': { transform: 'translateY(4px)', opacity: '1' },
+          '70%, 100%': { transform: 'translateY(4px)', opacity: '1' },
         },
       },
       backdropBlur: {

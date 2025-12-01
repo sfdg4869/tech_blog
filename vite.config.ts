@@ -9,7 +9,7 @@ export default defineConfig({
     open: true,
     proxy: {
       '/api': {
-        target: 'http://host.docker.internal:3001', // or 'http://cms:3001'
+        target: 'http://localhost:3001', // 업로드 서버 주소
         changeOrigin: true,
         secure: false,
       },

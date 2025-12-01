@@ -190,5 +190,5 @@ app.get('/api/current-week', (req, res) => {
 
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
-  console.log(`🚀 CMS Server running on port ${PORT}`);
+  console.log(`🚀 Upload Server running on port ${PORT}`);
 });

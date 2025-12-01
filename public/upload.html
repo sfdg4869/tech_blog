@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXEM 기술블로그 CMS</title>
+    <link rel="icon" type="image/png" href="/exemlogo.png">
+    <title>EXEM 기술블로그 Upload</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -87,7 +88,10 @@
 </head>
 <body>
     <div class="container">
-        <h1>📝 EXEM 기술블로그 포스트 작성</h1>
+        <h1>
+            <img src="/exemlogo.png" alt="EXEM 로고" style="height: 32px; vertical-align: middle; margin-right: 8px;" />
+            EXEM 기술블로그 포스트 작성
+        </h1>
         
         <div class="week-info">
             <strong>📅 현재 주차:</strong> <span id="current-week">로딩 중...</span>
@@ -140,30 +144,36 @@
                     </small>
                 </div>
                 <textarea id="content" name="content" required
-                          placeholder="마크다운 형식으로 내용을 작성하세요...
+                          placeholder="아래 예시 형식을 참고해서 마크다운으로 작성해 주세요.
 
-# 제목
+---
+title: &quot;포스트 제목을 여기에 입력하세요&quot;          # 예: &quot;🚀 기술 블로그 구축 여행기 2화&quot;
+date: &quot;2025-10-01&quot;                               # 업로드 날짜 (YYYY-MM-DD)
+author: &quot;제품기술연구1팀 정경수&quot;                  # 작성자 이름
+category: &quot;Tech&quot;                                  # 카테고리 (Tech / Culture / IT News / ... )
+tags: [&quot;태그1&quot;, &quot;태그2&quot;, &quot;태그3&quot;]                  # 태그 배열
+excerpt: &quot;포스트 리스트에서 보이는 짧은 요약 문장을 여기에 적습니다.&quot;  # 리스트/상세에서 보이는 요약
+image: &quot;/images/posts/2025/week-39/tech-blog-journey-part2.png&quot;      # 대표 이미지 경로 (옵션)
+---
 
-## 소제목
+# 본문 제목 (H1)
 
-### 표 만들기
+여기에 본문 내용을 자유롭게 작성하세요.  
+여러 줄로 작성할 수 있고, 마크다운 문법을 그대로 사용할 수 있습니다.
+
+## 소제목 (H2)
+- 리스트 예시 1
+- 리스트 예시 2
+
+### 표 예시
 | 항목 | 설명 | 비고 |
 |------|------|------|
-| React | 프론트엔드 | 인기 |
-| Vue | 프론트엔드 | 쉬움 |
+| 예시1 | 간단한 설명 | 메모 |
 
-### 이미지 삽입
-![이미지 설명](/images/example.png)
-
-### 코드 블록
+### 코드 블록 예시
 ```javascript
-const example = 'code block';
-```
-
-**굵은 글씨** *이탤릭*
-
-- 리스트 항목 1
-- 리스트 항목 2"></textarea>
+console.log('Hello, qlog!');
+```"></textarea>
             </div>
 
             <button type="submit">🚀 포스트 생성</button>
