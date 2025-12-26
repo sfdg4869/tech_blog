@@ -125,6 +125,20 @@
             </div>
 
             <div class="form-group">
+                <label for="image">대표 이미지 경로 (옵션)</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="image" name="image" 
+                           placeholder="예: /images/posts/2025/week-39/tech-blog-journey-part2.png"
+                           style="flex: 1;">
+                    <input type="file" id="thumbnail-upload" accept="image/*" style="display: none;">
+                    <button type="button" id="thumbnail-upload-btn" style="padding: 8px 16px; font-size: 14px; white-space: nowrap;">📸 이미지 업로드</button>
+                </div>
+                <small style="display: block; margin-top: 5px; color: #666;">
+                    💡 PostList에서 보여질 썸네일 이미지입니다. "이미지 업로드" 버튼을 눌러 자동으로 경로를 입력하세요.
+                </small>
+            </div>
+
+            <div class="form-group">
                 <label for="excerpt">요약 *</label>
                 <textarea id="excerpt" name="excerpt" rows="3" required
                           placeholder="포스트의 간단한 요약을 작성하세요..."></textarea>
@@ -337,6 +351,53 @@ console.log('Hello, qlog!');
         document.getElementById('clear-images-btn').addEventListener('click', () => {
             document.getElementById('image-upload').value = '';
             alert('✅ 이미지 선택이 초기화되었습니다.');
+        });
+
+        // 대표 이미지 업로드 기능
+        document.getElementById('thumbnail-upload-btn').addEventListener('click', () => {
+            document.getElementById('thumbnail-upload').click();
+        });
+
+        document.getElementById('thumbnail-upload').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const imageInput = document.getElementById('image');
+            const uploadBtn = document.getElementById('thumbnail-upload-btn');
+            
+            try {
+                uploadBtn.textContent = '📤 업로드 중...';
+                uploadBtn.disabled = true;
+
+                const formData = new FormData();
+                formData.append('image', file);
+
+                const response = await fetch('/api/upload-image', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: 업로드 실패`);
+                }
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    // 이미지 경로를 input 필드에 자동 입력
+                    imageInput.value = result.imagePath;
+                    alert('✅ 대표 이미지가 업로드되었습니다!');
+                } else {
+                    throw new Error(result.message || '업로드 실패');
+                }
+            } catch (error) {
+                console.error('대표 이미지 업로드 오류:', error);
+                alert(`❌ 업로드 오류: ${error.message}`);
+            } finally {
+                uploadBtn.textContent = '📸 이미지 업로드';
+                uploadBtn.disabled = false;
+                e.target.value = ''; // 파일 입력 초기화
+            }
         });
 
         // 폼 제출 처리

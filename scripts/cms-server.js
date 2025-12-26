@@ -110,20 +110,36 @@ app.post('/api/upload-image', uploadImage.single('image'), (req, res) => {
   }
 });
 
-// 제목을 slug로 변환
+// 제목을 파일명으로 변환 (최대한 원본 유지)
 function generateSlug(title) {
-  return title
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
+  if (!title || title.trim() === '') {
+    return 'untitled';
+  }
+  
+  // 파일명으로 사용할 수 없는 문자만 제거 (Windows/Linux 공통)
+  // < > : " / \ | ? * 제어문자
+  let fileName = title
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, '') // 파일명에 사용 불가능한 문자 제거
+    .replace(/\s+/g, ' ') // 연속된 공백을 하나로
     .trim();
+  
+  // 빈 문자열이면 기본값
+  if (fileName === '') {
+    return 'untitled';
+  }
+  
+  // 파일명 길이 제한 (255자, 확장자 제외)
+  if (fileName.length > 200) {
+    fileName = fileName.substring(0, 200);
+  }
+  
+  return fileName;
 }
 
 // 포스트 생성 API
 app.post('/api/create-post', (req, res) => {
   try {
-    const { title, author, category, tags, excerpt, content } = req.body;
+    const { title, author, category, tags, excerpt, image, content } = req.body;
     
     // 현재 주차 정보
     const { year, week } = getCurrentWeek();
@@ -139,6 +155,7 @@ app.post('/api/create-post', (req, res) => {
     const filePath = path.join(folderPath, `${fileName}.md`);
     
     // Frontmatter + 내용
+    const imageLine = image && image.trim() ? `image: "${image.trim()}"` : '';
     const fileContent = `---
 title: "${title}"
 date: "${new Date().toISOString().split('T')[0]}"
@@ -146,7 +163,7 @@ author: "${author}"
 category: "${category}"
 tags: [${tags.split(',').map(tag => `"${tag.trim()}"`).join(', ')}]
 excerpt: "${excerpt}"
----
+${imageLine ? imageLine + '\n' : ''}---
 
 ${content}`;
 

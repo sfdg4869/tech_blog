@@ -20,9 +20,15 @@ const getProfileImage = (author: string) => {
     return '/images/profiles/김한나.png';
   } else if (author.includes('강창수')) {
     return '/images/profiles/강창수.png';
+  } else if (author.includes('김지은')) {
+    return '/images/profiles/김지은.png';
+  } else if (author.includes('김연지')) {
+    return '/images/profiles/김연지.png';
+  } else if (author.includes('최현일')) {
+    return '/images/profiles/최현일.png';
   }
   // 기본 프로필 이미지 대신 첫 번째 작성자 이미지 사용
-  return '/images/profiles/정경수.png';
+  return '/exemlogo.png';
 };
 
 // 카테고리에 따른 CSS 클래스 선택 함수
@@ -294,7 +300,7 @@ const PostList: React.FC = () => {
           </Title>
           <Paragraph className="text-base text-gray-600 !mb-0 max-w-4xl mx-auto">
             <span className="whitespace-nowrap">
-              제품기술연구그룹에서는 QA기술 트렌드, 자동화 도구, 사례 연구, 업계 동향 등을 로그를 남기듯 꾸준히 기록하고 공유해 왔습니다.
+              제품기술연구그룹에서는 QA기술 트렌드, 자동화 도구, 사례 연구, 업계 동향 등을 log를 남기듯 꾸준히 기록하고 공유해 왔습니다.
             </span>
             <br />
             이러한 지식 축적 문화를 기반으로 qa-log와 blog를 결합한 새로운 지식 저장소 qlog가 탄생했습니다.
@@ -527,15 +533,15 @@ const PostList: React.FC = () => {
             <div>
               <h3 className="text-lg font-semibold mb-4">유용한 링크</h3>
               <div className="space-y-3">
-                <a href="https://www.exem.com/" target="_blank" rel="noopener noreferrer" 
+                <a href="https://ex-em.com/ko" target="_blank" rel="noopener noreferrer" 
                    className="block text-gray-300 hover:text-white text-sm transition-colors">
                   EXEM 공식 홈페이지
                 </a>
-                <a href="https://www.youtube.com/@exem-tv" target="_blank" rel="noopener noreferrer" 
+                <a href="https://www.youtube.com/@exem_official" target="_blank" rel="noopener noreferrer" 
                    className="block text-gray-300 hover:text-white text-sm transition-colors">
                   Youtube
                 </a>
-                <a href="https://www.instagram.com/hi_exem/" target="_blank" rel="noopener noreferrer" 
+                <a href="https://www.instagram.com/exem_kr/" target="_blank" rel="noopener noreferrer" 
                    className="block text-gray-300 hover:text-white text-sm transition-colors">
                   Instagram
                 </a>

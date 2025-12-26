@@ -23,8 +23,14 @@ const getProfileImage = (author: string) => {
     return '/images/profiles/김한나.png';
   } else if (author.includes('강창수')) {
     return '/images/profiles/강창수.png';
+  } else if (author.includes('김지은')) {
+    return '/images/profiles/김지은.png';
+  } else if (author.includes('김연지')) {
+    return '/images/profiles/김연지.png';
+  } else if (author.includes('최현일')) {
+    return '/images/profiles/최현일.png';
   }
-  return '/images/profiles/정경수.png';
+  return '/exemlogo.png';
 };
 
 const PostDetail: React.FC<PostDetailProps> = () => {
@@ -341,15 +347,15 @@ const PostDetail: React.FC<PostDetailProps> = () => {
             <div>
               <h3 className="text-lg font-semibold mb-4">더 보기</h3>
               <div className="space-y-3">
-                <a href="https://www.exem.com/" target="_blank" rel="noopener noreferrer" 
+                <a href="https://ex-em.com/ko" target="_blank" rel="noopener noreferrer" 
                    className="block text-gray-300 hover:text-white text-sm transition-colors">
                   EXEM 공식 홈페이지
                 </a>
-                <a href="https://www.youtube.com/@exem-tv" target="_blank" rel="noopener noreferrer" 
+                <a href="https://www.youtube.com/@exem_official" target="_blank" rel="noopener noreferrer" 
                    className="block text-gray-300 hover:text-white text-sm transition-colors">
                   Youtube
                 </a>
-                <a href="https://www.instagram.com/hi_exem/" target="_blank" rel="noopener noreferrer" 
+                <a href="https://www.instagram.com/exem_kr/" target="_blank" rel="noopener noreferrer" 
                    className="block text-gray-300 hover:text-white text-sm transition-colors">
                   Instagram
                 </a>

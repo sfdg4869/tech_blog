@@ -11,7 +11,7 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-    command: sh -lc "npm install && npm run dev -- --host 0.0.0.0"
+    command: sh -lc "npm install && npm run dev -- --host 0.0.0.0" #
     depends_on:
       - upload
     restart: unless-stopped
