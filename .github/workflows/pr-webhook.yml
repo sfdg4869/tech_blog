@@ -24,4 +24,4 @@ jobs:
           "pull_request_title": "$(( github.event.pull_request.title }}",
           "pull_request_author": "$({ github.event.pull_request. user. login }}"
         }' \  
-        "http://localhost:5678/webhook-test/1f53e305-ba86-447d-b534-f0949364ede8/webhook"
+        "http://https://collaterally-unimaged-lily.ngrok-free.devwebhook-test/400350e2-50b8-4f61-9154-f2b535bb7111/webhook"
