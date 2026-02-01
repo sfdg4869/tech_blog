@@ -1,4 +1,4 @@
-mame: Pull Request Webhook Notification
+name: Pull Request Webhook Notification
 
 on:
   pull_request:
@@ -6,22 +6,20 @@ on:
 
 jobs:
   notify-webhook:
-    runs-ons ubuntu-latest
-
-
+    runs-on: ubuntu-latest  # s 삭제
 
     steps:
-    - nane: Send PR notificatiom to webhook
+    - name: Send PR notification to webhook  # nane/notificatiom 수정
       run: |
         curl -X POST \
         -H "Content-Type: application/json" \
         -d '{
-          "repository_owner": "$({ github.repository_owner }]",
-          "repository_name": "$({ github.event.repository.name }}",
-          "pull_request_number": $({ github.event.pull_request.number }},
-          "pull_request_url": "$({ github.event.pull_request.html_url }}",
-          "action": "$(( github.event.action ))",
-          "pull_request_title": "$(( github.event.pull_request.title }}",
-          "pull_request_author": "$({ github.event.pull_request. user. login }}"
-        }' \  
-        "http://https://collaterally-unimaged-lily.ngrok-free.devwebhook-test/400350e2-50b8-4f61-9154-f2b535bb7111/webhook"
+          "repository_owner": "${{ github.repository_owner }}",
+          "repository_name": "${{ github.event.repository.name }}",
+          "pull_request_number": ${{ github.event.pull_request.number }},
+          "pull_request_url": "${{ github.event.pull_request.html_url }}",
+          "action": "${{ github.event.action }}",
+          "pull_request_title": "${{ github.event.pull_request.title }}",
+          "pull_request_author": "${{ github.event.pull_request.user.login }}"
+        }' \
+        "https://collaterally-unimaged-lily.ngrok-free.dev/webhook-test/400350e2-50b8-4f61-9154-f2b535bb7111/webhook"
