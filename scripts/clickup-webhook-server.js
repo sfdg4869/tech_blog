@@ -37,25 +37,27 @@ app.post('/webhook/clickup', async (req, res) => {
       }
     }
 
-    const { event, task_id, history_items } = req.body;
+    const { event, doc_id, history_items } = req.body;
     
-    // 태스크 상태가 "Ready to Publish"로 변경되었을 때만 처리
-    if (event === 'taskUpdated') {
-      const statusChange = history_items?.find(item => 
-        item.field === 'status' && 
-        item.after?.status === 'ready to publish'
-      );
+    // Doc이 업데이트되었을 때 처리
+    if (event === 'docUpdated' || event === 'docCreated') {
+      console.log(`🔄 Doc ${doc_id}가 업데이트됨`);
       
-      if (statusChange) {
-        console.log(`🔄 태스크 ${task_id}가 발행 준비 상태로 변경됨`);
-        
-        const automation = new ClickUpBlogAutomation(process.env.CLICKUP_API_TOKEN);
-        const task = { id: task_id };
-        
-        await automation.convertTaskToMarkdown(task);
-        
-        console.log('✅ 자동 발행 완료');
+      const apiToken = process.env.CLICKUP_API_TOKEN;
+      const spaceId = process.env.CLICKUP_SPACE_ID;
+      const folderId = process.env.CLICKUP_FOLDER_ID || null;
+      
+      if (!apiToken || (!spaceId && !folderId)) {
+        return res.status(500).json({ error: 'Missing API credentials (API token and Space or Folder ID)' });
       }
+      
+      const automation = new ClickUpBlogAutomation(apiToken, spaceId, folderId);
+      const { year, week } = automation.getCurrentWeek();
+      const doc = { id: doc_id };
+      
+      await automation.convertDocToMarkdown(doc, year, week);
+      
+      console.log('✅ 자동 발행 완료');
     }
     
     res.status(200).json({ success: true });
@@ -67,14 +69,20 @@ app.post('/webhook/clickup', async (req, res) => {
 });
 
 // 수동 트리거 엔드포인트
-app.post('/api/process-clickup-tasks', async (req, res) => {
+app.post('/api/process-clickup-docs', async (req, res) => {
   try {
-    const { listId } = req.body;
-    const automation = new ClickUpBlogAutomation(process.env.CLICKUP_API_TOKEN);
+    const apiToken = process.env.CLICKUP_API_TOKEN;
+    const spaceId = process.env.CLICKUP_SPACE_ID;
+    const folderId = process.env.CLICKUP_FOLDER_ID || null;
     
-    await automation.processReadyTasks(listId || process.env.CLICKUP_LIST_ID);
+    if (!apiToken || (!spaceId && !folderId)) {
+      return res.status(500).json({ error: 'Missing API credentials (API token and Space or Folder ID)' });
+    }
     
-    res.json({ success: true, message: 'Tasks processed successfully' });
+    const automation = new ClickUpBlogAutomation(apiToken, spaceId, folderId);
+    await automation.processCurrentAndUpcomingWeeks();
+    
+    res.json({ success: true, message: 'Docs processed successfully' });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
