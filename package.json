@@ -26,10 +26,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "upload": "node scripts/cms-server.js",
-    "clickup:sync": "node scripts/clickup-to-md.js",
-    "clickup:webhook": "node scripts/clickup-webhook-server.js",
-    "doc:manual": "node scripts/manual-doc-to-md.js"
+    "upload": "node scripts/cms-server.js"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
