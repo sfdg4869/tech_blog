@@ -93,8 +93,8 @@ export const loadMarkdownFiles = async (): Promise<Post[]> => {
       }
     }
     
-    // 날짜순으로 정렬 (최신순)
-    return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    // 날짜순으로 정렬 (오래된 순)
+    return posts.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   } catch (error) {
     console.error('MD 파일들 로드 중 오류:', error);
     return [];

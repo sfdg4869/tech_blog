@@ -339,7 +339,6 @@ const PostDetail: React.FC<PostDetailProps> = () => {
                 <div>서울시 강남구 마곡중앙로 40 (마곡동)</div>
                 <div>대표전화: 02-6203-6300</div>
                 <div>팩스: 02-2093-2839</div>
-                <div>이메일: contact@company.com</div>
               </div>
             </div>
 
